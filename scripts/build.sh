@@ -20,5 +20,14 @@ if [ -f docs/Evidence.md ]; then
 fi
 if [ -f packaging/Frontdrop.icns ]; then cp packaging/Frontdrop.icns "$APP/Contents/Resources/"; fi
 cp packaging/Info.plist "$APP/Contents/Info.plist"
+./scripts/build-screensaver.sh
+# Replace the complete nested bundle so old signed resources cannot linger.
+if [ -d "$APP/Contents/Resources/Frontdrop.saver" ]; then
+    python3 - "$APP/Contents/Resources/Frontdrop.saver" <<'PY'
+import shutil, sys
+shutil.rmtree(sys.argv[1])
+PY
+fi
+ditto dist/Frontdrop.saver "$APP/Contents/Resources/Frontdrop.saver"
 codesign --force --deep --sign - "$APP"
 printf 'Built %s\n' "$APP"

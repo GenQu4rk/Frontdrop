@@ -19,7 +19,7 @@ Get the **Apple silicon (arm64) DMG** from [GitHub Releases](https://github.com/
 2. Drag **Frontdrop.app** onto **Applications**.
 3. Eject the disk image, open Frontdrop from Applications, and click **Set Wallpaper**.
 
-The community build is **ad-hoc signed and not notarized by Apple**. If macOS blocks it, review [Apple's guidance for opening downloaded apps](https://support.apple.com/en-gb/102445). A SHA-256 checksum accompanies each DMG; download both files to the same folder and verify with `shasum -a 256 -c Frontdrop-1.7.0-arm64.dmg.sha256`.
+The community build is **ad-hoc signed and not notarized by Apple**. If macOS blocks it, review [Apple's guidance for opening downloaded apps](https://support.apple.com/en-gb/102445). A SHA-256 checksum accompanies each DMG; download both files to the same folder and verify with `shasum -a 256 -c Frontdrop-1.8.0-arm64.dmg.sha256`.
 
 Intel Macs can build from source; Intel runtime behaviour has not been verified.
 
@@ -47,6 +47,7 @@ To publish an update, increment the version and build number in `packaging/Info.
 - **Start with eight original scenes.** Abstract colour, alpine mist, northern lights, a quiet railway, and space. Bundled scenes work offline.
 - **Bring your own videos.** Click **Add Video File** to choose files from your Mac, or drop videos into the window. Select multiple MP4, MOV, M4V, or other AVFoundation-playable files and name each wallpaper as you add it. Frontdrop copies imports into its managed library so moving the original does not break playback.
 - **A gallery that responds.** Gentle hover and press feedback, clear Previewing and On desktop states, and labeled controls help you explore confidently. Interface motion respects Reduce Motion. Playback controls stay within reach while browsing.
+- **A screen saver for when you’re away.** Select a wallpaper, then open **Settings → Screen Saver → Install Selected Wallpaper**. Select **Frontdrop** under **Other** in macOS Screen Saver settings (expand **Show All** if needed). The native screen saver works with the app closed, including while locked; interaction returns to the normal unlock screen. It keeps a separate local media copy and retains video framing. Set the start delay, display sleep and password requirement in macOS. To change its wallpaper or update its module after an app upgrade, install the selection again. It does not follow desktop rotation.
 - **Find community wallpapers.** Browse LiveWallpapers4Free, MotionBGS, and DesktopHut inside the app. Eleven subject collections, provider switching, title search, and pagination help you explore. Supported downloads are validated and added to **Downloaded** with their source link.
 - **Import Workshop Video projects.** Choose a downloaded Wallpaper Engine **Video** project folder. Frontdrop reads its `project.json`, imports the actual video, and keeps the title and source attribution.
 - **Choose your framing and displays.** Keep every edge with **Fit whole video**, or crop to cover with **Fill screen**. Apply to all displays, the main display, or one selected display. Framing is saved per video.
@@ -95,6 +96,9 @@ Your library defaults to `~/Library/Application Support/Frontdrop/`. Settings sh
 # Real video import, looping, persistence, and preview behaviour
 ./scripts/integration-test.sh /path/to/a/short-video.mp4
 
+# Load the packaged .saver, test real video playback and all eight scenes
+./scripts/screensaver-test.sh /path/to/a/short-video.mp4
+
 # Render all eight scenes through the production Metal pipeline
 ./dist/Frontdrop.app/Contents/MacOS/Frontdrop \
   --render-previews --output "$PWD/docs/previews"
@@ -106,7 +110,7 @@ The standalone Swift test harnesses do not require a full Xcode/XCTest installat
 
 ## Scope and compatibility
 
-- **Desktop animation only.** Animated Lock Screens, interactive/web/audio-reactive wallpapers, and Wallpaper Engine Scene/Web/Application projects are unsupported.
+- **Desktop and native screen saver animation.** Frontdrop does not replace the password-prompt background or the login screen after restart. Interactive/web/audio-reactive wallpapers and Wallpaper Engine Scene/Web/Application projects are unsupported.
 - **One scene across selected displays.** Different simultaneous scenes per monitor are not implemented. A disconnected target falls back to the main display.
 - **System codecs determine video support.** A file extension alone does not guarantee playback. Provider pages and download flows can change.
 - **Energy use varies.** Scene, frame rate, resolution, and display count affect power consumption; no energy benchmark is claimed. Procedural scenes render at up to 1920 pixels wide.

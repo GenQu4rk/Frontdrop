@@ -94,6 +94,8 @@ enum AppResources {
     static func url(_ filename: String) -> URL? {
         #if SWIFT_PACKAGE
         return Bundle.module.url(forResource: filename, withExtension: nil, subdirectory: "Resources")
+        #elseif FRONTDROP_SCREENSAVER
+        return Bundle(for: FrontdropScreenSaverView.self).url(forResource: filename, withExtension: nil)
         #else
         return Bundle.main.url(forResource: filename, withExtension: nil)
         #endif

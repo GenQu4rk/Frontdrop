@@ -78,7 +78,9 @@ Some providers deliver desktop video inside a ZIP. Stream only a single supporte
 
 ### Settings and app lifecycle
 
-Settings is a native dark tabbed window (540 × 540pt) with **Playback**, **Library** and **Updates** tabs. Playback contains original-scene frame rate, automatic pause preferences and wallpaper rotation; videos retain their original frame rate. Locking the Mac or sleeping the display always pauses playback. Rotation uses favourites, or the whole library when no favourites are saved, and waits while paused.
+Settings is a native dark tabbed window (540 × 540pt) with **Playback**, **Library**, **Screen Saver** and **Updates** tabs. Playback contains original-scene frame rate, automatic pause preferences and wallpaper rotation; videos retain their original frame rate. Locking the Mac or sleeping the display pauses desktop playback. Rotation uses favourites, or the whole library when no favourites are saved, and waits while paused.
+
+The Screen Saver tab installs a separate native `.saver` snapshot of the selected wallpaper into the user's Screen Savers folder. It contains its own scene resources/video, is signed and verified before replacement, and runs without the app or external library. Selection and upgrades are explicit; it does not follow rotation. The tab explains the local copy and directs users to choose Frontdrop in macOS Screen Saver settings. Password requirements and display sleep remain under macOS control. This feature does not replace the password-prompt background or the login screen after restart.
 
 Library contains Start Frontdrop at login, the actual selectable storage path, **Show Videos in Finder**, and the explanation of closing, stopping and quitting. This Mac uses `/Volumes/MicroSD/Frontdrop/Library`; videos, download/archive staging and library metadata share that root. Validate the configured mounted-volume UUID before reading/writing and after asynchronous imports. Unavailable storage must show an error without silently creating a library on another drive. Commit imported metadata before announcing success.
 

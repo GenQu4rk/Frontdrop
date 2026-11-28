@@ -1,5 +1,11 @@
 # Verification — 19 October 2026
 
+## Release check — 1.8.0 (28 November 2026)
+
+Added a native ScreenSaver.framework module, bundled with the app, and an explicit selected-wallpaper snapshot installer. `scripts/screensaver-test.sh` loads the packaged `.saver` through its actual principal class and checks real H.264 playback, mute, Fit/Fill preservation, stop/restart, media bytes, signed installation, invalid configuration rejection, failed installation preservation and backup retention when rollback also fails. A FinderInfo regression confirms ordinary media metadata cannot prevent signing and that the original retains its metadata. Separate plugin processes render all eight built-in scenes with the module's own Metal/artwork resources. The standard test suite and real-video desktop/preview/WebKit integration suite passed.
+
+On macOS 27.2.1, System Settings discovered Frontdrop under Screen Saver → Other → Show All, accepted selection, and visibly rendered First Light in the sandboxed native preview. The subsequent native-host MP4 check was interrupted when the Mac locked; MP4 playback is verified by the actual-plugin harness, not claimed as a completed locked-session test. The updated app requires the user's renewed removable-volume permission before reopening the MicroSD library; that protected prompt and the locked Mac prevented finishing the app setup-tab check. All twelve original library files matched their pre-update SHA-256 checksums. No password policy or private wallpaper-store edits were made.
+
 ## Release check — 1.7.0 (5 November 2026)
 
 Redesigned the native dark gallery, source directory, browser controls and Settings. The standalone suite and real H.264 import/desktop/preview/WebKit integration suite passed during implementation. The final source compiled and its packaged and installed app signatures verified. Live checks covered selecting previews without applying them, gallery/source/browser layouts at wide and compact window sizes, Settings tabs, a successful GitHub update check, and opening the MP4 file picker through the naming prompt before cancelling. Explicit keyboard focus outlines are implemented; full keyboard traversal and system Reduce Motion toggling were not manually exercised.

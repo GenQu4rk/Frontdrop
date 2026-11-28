@@ -22,7 +22,7 @@ struct PlaybackSettings: View {
                     Toggle("On battery power", isOn: $model.state.pauseOnBattery)
                     Toggle("In Low Power Mode", isOn: $model.state.pauseInLowPower)
                     Toggle("Behind fullscreen apps", isOn: $model.state.pauseInFullscreen)
-                    Text("Locking your Mac or putting its display to sleep always pauses playback.").font(.caption).foregroundStyle(.secondary)
+                    Text("Locking your Mac or putting its display to sleep pauses desktop playback. The optional Frontdrop screen saver runs separately.").font(.caption).foregroundStyle(.secondary)
                 }
                 Section("Wallpaper rotation") {
                     Picker("Change wallpaper", selection: $model.state.rotationMinutes) {
@@ -52,6 +52,8 @@ struct PlaybackSettings: View {
                     Text("Stop or quit to reveal your saved macOS wallpaper. Your Lock Screen stays under macOS control.").foregroundStyle(.secondary)
                 }
             }.formStyle(.grouped).tabItem { Label("Library", systemImage: "folder") }
+
+            ScreenSaverSettings().tabItem { Label("Screen Saver", systemImage: "display") }
 
             VStack(alignment: .leading, spacing: 22) {
                 HStack(spacing: 16) {

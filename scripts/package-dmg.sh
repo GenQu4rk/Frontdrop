@@ -26,6 +26,13 @@ Architecture: $ARCH | Requires macOS 14 or later
 3. Eject this disk image and open Frontdrop from Applications.
 4. Choose a scene and click Set Wallpaper.
 
+For animated screen saver playback while locked:
+Choose a wallpaper in Frontdrop, open Settings > Screen Saver and click
+Install Selected Wallpaper. Then select Frontdrop in macOS Screen Saver
+settings (Wallpaper > Screen Saver > Other on newer macOS versions).
+Moving the pointer or pressing a key returns to macOS's normal unlock
+screen. Password requirements and display sleep remain macOS settings.
+
 Closing the library keeps your wallpaper running. Use the menu-bar icon
 to reopen the library, pause playback, stop, or quit.
 
